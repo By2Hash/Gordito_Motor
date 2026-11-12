@@ -1,0 +1,136 @@
+/* Lucian UX/UI Prompt theme tokens — MIT License (c) 2026 Seokwoooo —
+   https://lucianlabs.dev/uxui-prompt/
+   Adaptadas a la paleta de Gordito Motors (naranja de marca sobre papel cálido). */
+:root {
+  color-scheme: light;
+  --ux-page: #f6f2ea;
+  --ux-surface: #ffffff;
+  --ux-surface-2: #f2ede4;
+  --ux-surface-3: #e8e1d5;
+  --ux-ink: #17151a;
+  --ux-ink-2: #57504a;
+  --ux-ink-3: #8d8479;
+  --ux-line: rgba(23, 21, 26, 0.1);
+  --ux-line-2: rgba(23, 21, 26, 0.18);
+  --ux-accent: #ef4b12;
+  --ux-accent-2: #ff8a3d;
+  --ux-accent-soft: rgba(239, 75, 18, 0.12);
+  --ux-accent-ink: #ffffff;
+  --ux-accent-text: #bd3706;
+  --ux-mint: #0f9d63;
+  --ux-wa: #17a34a;
+  --ux-wa-ink: #ffffff;
+  --ux-warn: #c97a12;
+  --ux-danger: #d93a55;
+  --ux-glass: rgba(255, 255, 255, 0.66);
+  --ux-glass-line: rgba(255, 255, 255, 0.9);
+  --ux-shadow: rgba(48, 33, 20, 0.14);
+  --ux-shadow-strong: rgba(48, 33, 20, 0.28);
+  --ux-grad: linear-gradient(120deg, #ff7a1a, #ef4b12 60%, #b92f05);
+  --ux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ux-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --ux-page: #0c0b0f;
+    --ux-surface: #151318;
+    --ux-surface-2: #1c1920;
+    --ux-surface-3: #27232b;
+    --ux-ink: #f6f1e9;
+    --ux-ink-2: rgba(246, 241, 233, 0.68);
+    --ux-ink-3: rgba(246, 241, 233, 0.44);
+    --ux-line: rgba(255, 255, 255, 0.09);
+    --ux-line-2: rgba(255, 255, 255, 0.17);
+    --ux-accent: #ff6b2c;
+    --ux-accent-2: #ffa05c;
+    --ux-accent-soft: rgba(255, 107, 44, 0.16);
+    --ux-accent-ink: #1a0f08;
+    --ux-accent-text: #ffa06b;
+    --ux-mint: #34d399;
+    --ux-wa: #2bd07c;
+    --ux-wa-ink: #07230f;
+    --ux-warn: #ffb26b;
+    --ux-danger: #ff7d8c;
+    --ux-glass: rgba(255, 255, 255, 0.07);
+    --ux-glass-line: rgba(255, 255, 255, 0.18);
+    --ux-shadow: rgba(0, 0, 0, 0.45);
+    --ux-shadow-strong: rgba(0, 0, 0, 0.72);
+    --ux-grad: linear-gradient(120deg, #ffa05c, #ff6b2c 60%, #d9430f);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ux-page: #0c0b0f;
+  --ux-surface: #151318;
+  --ux-surface-2: #1c1920;
+  --ux-surface-3: #27232b;
+  --ux-ink: #f6f1e9;
+  --ux-ink-2: rgba(246, 241, 233, 0.68);
+  --ux-ink-3: rgba(246, 241, 233, 0.44);
+  --ux-line: rgba(255, 255, 255, 0.09);
+  --ux-line-2: rgba(255, 255, 255, 0.17);
+  --ux-accent: #ff6b2c;
+  --ux-accent-2: #ffa05c;
+  --ux-accent-soft: rgba(255, 107, 44, 0.16);
+  --ux-accent-ink: #1a0f08;
+  --ux-accent-text: #ffa06b;
+  --ux-mint: #34d399;
+  --ux-wa: #2bd07c;
+  --ux-wa-ink: #07230f;
+  --ux-warn: #ffb26b;
+  --ux-danger: #ff7d8c;
+  --ux-glass: rgba(255, 255, 255, 0.07);
+  --ux-glass-line: rgba(255, 255, 255, 0.18);
+  --ux-shadow: rgba(0, 0, 0, 0.45);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.72);
+  --ux-grad: linear-gradient(120deg, #ffa05c, #ff6b2c 60%, #d9430f);
+}
+
+.ux,
+.ux *,
+.ux *::before,
+.ux *::after {
+  box-sizing: border-box;
+}
+
+.ux {
+  font-family: var(--font-sans);
+  color: var(--ux-ink);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+  overflow-wrap: break-word;
+}
+
+:where(.ux) :is(button, input, textarea, select) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(.ux) button {
+  cursor: pointer;
+}
+
+.ux :focus-visible {
+  outline: 2px solid var(--ux-accent);
+  outline-offset: 3px;
+}
+
+.ux [hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ux,
+  .ux *,
+  .ux *::before,
+  .ux *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

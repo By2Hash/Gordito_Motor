@@ -1,0 +1,196 @@
+.pick {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pick-lab {
+  margin: 0 2px 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ux-ink-3);
+}
+
+.pick-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 50px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ux-surface-2);
+  color: var(--ux-ink);
+  text-align: left;
+  box-shadow: inset 0 0 0 1.5px transparent;
+  transition: box-shadow 0.25s var(--ux-ease), background-color 0.25s;
+}
+
+.pick-btn:hover {
+  box-shadow: inset 0 0 0 1.5px var(--ux-line-2);
+}
+
+.pick-btn:focus-visible,
+.pick.is-open .pick-btn[aria-expanded='true'] {
+  outline: 0;
+  background: var(--ux-surface);
+  box-shadow: inset 0 0 0 2px var(--ux-accent), 0 0 0 4px var(--ux-accent-soft);
+}
+
+.pick-ic {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--ux-accent-soft);
+  color: var(--ux-accent-text);
+}
+
+.pick-ic svg {
+  width: 15px;
+  height: 15px;
+}
+
+.pick-v {
+  flex: 1;
+  min-width: 0;
+}
+
+.pick-v b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pick-v small {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--ux-ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pick-car {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: var(--ux-ink-3);
+  transition: transform 0.45s var(--ux-spring);
+}
+
+.pick-btn[aria-expanded='true'] .pick-car {
+  transform: rotate(180deg);
+}
+
+.pick-list {
+  position: absolute;
+  z-index: 45;
+  left: 0;
+  right: 0;
+  top: calc(100% + 7px);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  max-height: 304px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 18px;
+  background: var(--ux-surface);
+  box-shadow: 0 0 0 1px var(--ux-line-2), 0 28px 56px -24px var(--ux-shadow-strong);
+  transform-origin: 50% 0;
+  outline: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scaleY(0.92);
+  transition: opacity 0.2s var(--ux-ease), transform 0.4s var(--ux-spring),
+    visibility 0s 0.4s;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ux-line-2) transparent;
+}
+
+.pick-list.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.2s var(--ux-ease), transform 0.45s var(--ux-spring),
+    visibility 0s;
+}
+
+.pick-hl {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 6px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--ux-surface-2);
+  transform: translateY(calc(var(--i, 0) * 46px));
+  transition: transform 0.35s var(--ux-spring);
+  pointer-events: none;
+}
+
+.pick-o {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.pick-o-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pick-o small {
+  margin-left: auto;
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ux-ink-3);
+}
+
+.pick-ck {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: var(--ux-accent);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.2s, transform 0.4s var(--ux-spring);
+}
+
+.pick-o[aria-selected='true'] .pick-ck {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pick-list,
+  .pick-hl,
+  .pick-car,
+  .pick-ck {
+    transition: none;
+  }
+}

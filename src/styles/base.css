@@ -1,0 +1,449 @@
+:root {
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui,
+    -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --container: 1240px;
+  --hd-h: 76px;
+  --radius-card: 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--hd-h) + 18px);
+  background: var(--ux-page);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ux-ink);
+  background: var(--ux-page);
+  transition: background-color 0.35s var(--ux-ease), color 0.35s var(--ux-ease);
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--ux-accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ux-accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 40px, var(--container));
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 28px, var(--container));
+  }
+}
+
+.section {
+  padding: clamp(56px, 8vw, 104px) 0;
+}
+
+.section-tight {
+  padding: clamp(40px, 5vw, 64px) 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ux-accent-text);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  align-items: end;
+  gap: 24px 48px;
+  margin-bottom: clamp(26px, 4vw, 42px);
+}
+
+.sec-head h2 {
+  margin-top: 10px;
+  font-size: clamp(28px, 4.4vw, 46px);
+  line-height: 1.04;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+}
+
+.sec-head p {
+  color: var(--ux-ink-2);
+  font-size: 15.5px;
+  line-height: 1.65;
+  max-width: 40ch;
+  justify-self: end;
+}
+
+@media (max-width: 860px) {
+  .sec-head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .sec-head p {
+    justify-self: start;
+  }
+}
+
+/* Botones ---------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 48px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.3s var(--ux-spring), background-color 0.2s,
+    box-shadow 0.25s, border-color 0.2s, color 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.btn-primary {
+  background: var(--ux-ink);
+  color: var(--ux-page);
+  box-shadow: 0 12px 24px -16px var(--ux-shadow-strong);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 16px 28px -14px var(--ux-shadow-strong);
+  transform: translateY(-1px);
+}
+
+.btn-accent {
+  background: var(--ux-accent);
+  color: var(--ux-accent-ink);
+  box-shadow: 0 14px 26px -16px var(--ux-accent);
+}
+
+.btn-accent:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 32px -14px var(--ux-accent);
+}
+
+.btn-ghost {
+  background: var(--ux-surface);
+  border-color: var(--ux-line-2);
+  color: var(--ux-ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ux-ink-3);
+  background: var(--ux-surface-2);
+}
+
+.btn-wa {
+  background: var(--ux-wa);
+  color: var(--ux-wa-ink);
+  box-shadow: 0 14px 26px -18px var(--ux-wa);
+}
+
+.btn-wa:hover {
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 13.5px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--ux-ink);
+  border-bottom: 1px solid var(--ux-line-2);
+  padding-bottom: 3px;
+  transition: gap 0.25s var(--ux-ease), color 0.2s;
+}
+
+.link-arrow:hover {
+  gap: 11px;
+  color: var(--ux-accent-text);
+}
+
+.link-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Utilidades ------------------------------------------------------------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--ux-ink);
+  color: var(--ux-page);
+  font-weight: 700;
+  transition: top 0.2s;
+}
+
+.skip-link:focus-visible {
+  top: 16px;
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--ux-surface-2);
+}
+
+/* Sección Cómo comprar -------------------------------------------------- */
+.pasos {
+  display: flex;
+  gap: clamp(16px, 3vw, 32px);
+  margin-top: clamp(32px, 5vw, 56px);
+  flex-wrap: wrap;
+}
+
+.paso {
+  flex: 1 1 260px;
+  min-width: 240px;
+  padding: clamp(24px, 4vw, 36px);
+  border-radius: 20px;
+  background: var(--ux-surface);
+  border: 1px solid var(--ux-line);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.3s var(--ux-spring);
+}
+
+.paso:hover {
+  border-color: var(--ux-line-2);
+  box-shadow: 0 20px 40px -28px var(--ux-shadow-strong);
+  transform: translateY(-4px);
+}
+
+.paso-numero {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ux-accent);
+  color: var(--ux-accent-ink);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 16px -10px var(--ux-shadow-strong);
+}
+
+.paso h3 {
+  margin: 0 0 10px;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  color: var(--ux-ink);
+}
+
+.paso p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ux-ink-2);
+}
+
+@media (max-width: 640px) {
+  .pasos {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+/* Sección Contacto ------------------------------------------------------ */
+.formulario-contacto {
+  margin-top: clamp(24px, 4vw, 40px);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.fld-full {
+  grid-column: 1 / -1;
+}
+
+.fld-lab {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ux-ink-3);
+}
+
+.form-grid input,
+.form-grid textarea {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ux-surface-2);
+  color: var(--ux-ink);
+  font: inherit;
+  font-size: 14px;
+  box-shadow: inset 0 0 0 1.5px transparent;
+  transition: box-shadow 0.25s var(--ux-ease), background-color 0.25s;
+}
+
+.form-grid textarea {
+  height: 120px;
+  padding: 14px;
+  resize: vertical;
+}
+
+.form-grid input::placeholder,
+.form-grid textarea::placeholder {
+  color: var(--ux-ink-3);
+}
+
+.form-grid input:focus-visible,
+.form-grid textarea:focus-visible {
+  outline: 0;
+  background: var(--ux-surface);
+  box-shadow: inset 0 0 0 2px var(--ux-accent), 0 0 0 4px var(--ux-accent-soft);
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--ux-surface) 70%, transparent),
+    transparent
+  );
+  animation: skeleton-sweep 1.35s infinite;
+}
+
+@keyframes skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+}

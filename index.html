@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es-AR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="./GORDITO_LOGO.ico" />
+    <link rel="icon" type="image/png" href="./GORDITO_LOGO.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0C0B0F" media="(prefers-color-scheme: dark)" />
+    <title>Gordito Motors | Catálogo de autos y motos</title>
+    <meta
+      name="description"
+      content="Catálogo de autos y motos de Gordito Motors. Mirá las unidades disponibles, precios y detalles, y consultá por WhatsApp en un toque."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Gordito Motors | Catálogo de autos y motos" />
+    <meta
+      property="og:description"
+      content="Autos y motos seleccionados. Consultá disponibilidad y precio por WhatsApp."
+    />
+    <meta property="og:image" content="./GORDITO_LOGO.png" />
+    <meta property="og:locale" content="es_AR" />
+    <script>
+      // Evita el parpadeo: aplica el tema guardado antes del primer pintado.
+      ;(function () {
+        try {
+          var tema = localStorage.getItem('gordito:tema')
+          if (tema !== 'light' && tema !== 'dark') {
+            tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          }
+          document.documentElement.dataset.theme = tema
+        } catch (error) {
+          /* sin localStorage: se usa el tema claro por defecto */
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
