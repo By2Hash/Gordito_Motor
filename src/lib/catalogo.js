@@ -1,9 +1,10 @@
 import Papa from 'papaparse'
 
 const CLAVE_CACHE = 'gordito:catalogo:v1'
+const ESPERA_MAXIMA = 12000
 
 export const WHATSAPP =
-  String(import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '') || '5493515999008'
+  String(import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '') || '5493513187785'
 
 export const INSTAGRAM =
   import.meta.env.VITE_INSTAGRAM_URL || 'https://www.instagram.com/gorditoautomotores/'
@@ -20,17 +21,17 @@ export function urlCsv(valor) {
   if (!raw) return ''
   if (/[?&](output=csv|format=csv)/i.test(raw)) return raw
 
+  const gid = (raw.match(/[#&?]gid=(\d+)/) || [])[1] || '0'
+
   // URL de publicación tipo /pubhtml (ej: .../spreadsheets/d/e/ID/pubhtml)
   const coincidenciaPub = raw.match(/\/spreadsheets\/d\/e\/([a-zA-Z0-9_-]+)/)
   if (coincidenciaPub) {
-    const gid = (raw.match(/[#&?]gid=(\d+)/) || [])[1] || '0'
     return `https://docs.google.com/spreadsheets/d/e/${coincidenciaPub[1]}/pub?output=csv&gid=${gid}`
   }
 
   // URL normal de Google Sheets (ej: .../spreadsheets/d/ID/edit?gid=0)
   const coincidencia = raw.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/)
   if (!coincidencia) return raw
-  const gid = (raw.match(/[#&?]gid=(\d+)/) || [])[1] || '0'
   return `https://docs.google.com/spreadsheets/d/${coincidencia[1]}/export?format=csv&gid=${gid}`
 }
 
@@ -47,7 +48,7 @@ function normalizarFoto(valor) {
   return url
 }
 
-function normalizar(fila, indice) {
+function normalizar(fila) {
   const visible = limpiar(fila.visible).toUpperCase()
   if (visible === 'NO' || visible === 'N' || visible === '0') return null
 
@@ -57,10 +58,9 @@ function normalizar(fila, indice) {
 
   const tipoTexto = limpiar(fila.tipo).toLowerCase()
   const km = numero(fila.km)
-  const estado = limpiar(fila.estado) || (km === 0 ? '0 KM' : 'Disponible')
 
   return {
-    id: limpiar(fila.id) || `unidad-${indice + 1}`,
+    id: limpiar(fila.id),
     tipo: tipoTexto.includes('moto') ? 'moto' : 'auto',
     marca,
     modelo: modelo || 'Sin modelo',
@@ -69,45 +69,68 @@ function normalizar(fila, indice) {
     color: limpiar(fila.color) || 'Sin especificar',
     precio: numero(fila.precio),
     moneda: /usd|u\$s|d[oó]lar/i.test(limpiar(fila.moneda)) ? 'USD' : 'ARS',
-    estado,
+    estado: limpiar(fila.estado),
     foto: normalizarFoto(fila.foto_url || fila.foto),
     descripcion: limpiar(fila.descripcion),
   }
+}
+
+/** Evita ids repetidos aunque la planilla tenga filas duplicadas. */
+function conIdsUnicos(lista) {
+  const vistos = new Map()
+  return lista.map((vehiculo, indice) => {
+    const base = vehiculo.id || `unidad-${indice + 1}`
+    const repeticiones = (vistos.get(base) || 0) + 1
+    vistos.set(base, repeticiones)
+    return { ...vehiculo, id: repeticiones === 1 ? base : `${base}-${repeticiones}` }
+  })
 }
 
 export async function cargarCatalogo(signal) {
   const url = urlCsv(import.meta.env.VITE_SHEET_CSV_URL)
   if (!url) throw new Error('Falta configurar VITE_SHEET_CSV_URL')
 
-  const respuesta = await fetch(url, { signal, cache: 'no-store' })
-  if (!respuesta.ok) {
-    throw new Error(
-      `La planilla respondió ${respuesta.status}. Revisá que esté publicada en la web.`,
-    )
+  const control = new AbortController()
+  const temporizador = setTimeout(() => control.abort(), ESPERA_MAXIMA)
+  const abortar = () => control.abort()
+
+  if (signal) {
+    if (signal.aborted) control.abort()
+    else signal.addEventListener('abort', abortar)
   }
 
-  const csv = await respuesta.text()
-  if (!csv.trim() || /^\s*</.test(csv)) {
-    throw new Error('La planilla no está publicada como CSV o no es pública.')
+  try {
+    const respuesta = await fetch(url, { signal: control.signal, cache: 'no-cache' })
+    if (!respuesta.ok) {
+      throw new Error(
+        `La planilla respondió ${respuesta.status}. Revisá que esté publicada en la web.`,
+      )
+    }
+
+    const csv = await respuesta.text()
+    if (!csv.trim() || /^\s*</.test(csv)) {
+      throw new Error('La planilla no está publicada como CSV o no es pública.')
+    }
+
+    const { data } = Papa.parse(csv, {
+      header: true,
+      skipEmptyLines: 'greedy',
+      transformHeader: (encabezado) =>
+        encabezado.replace(/^\uFEFF/, '').trim().toLowerCase(),
+    })
+
+    return conIdsUnicos(data.map(normalizar).filter(Boolean))
+  } catch (fallo) {
+    if (fallo?.name === 'AbortError' && !signal?.aborted) {
+      throw new Error('La planilla tardó demasiado en responder. Probá de nuevo.', {
+        cause: fallo,
+      })
+    }
+    throw fallo
+  } finally {
+    clearTimeout(temporizador)
+    if (signal) signal.removeEventListener('abort', abortar)
   }
-
-  const { data } = Papa.parse(csv, {
-    header: true,
-    skipEmptyLines: 'greedy',
-    transformHeader: (encabezado) =>
-      encabezado.replace(/^\uFEFF/, '').trim().toLowerCase(),
-  })
-
-  const vehiculos = data
-    .map(normalizar)
-    .filter(Boolean)
-    .filter((vehiculo) => vehiculo.marca || vehiculo.modelo)
-
-  if (!vehiculos.length) {
-    throw new Error('La planilla no tiene unidades visibles.')
-  }
-
-  return vehiculos
 }
 
 export function leerCache() {
@@ -133,6 +156,8 @@ export function guardarCache(vehiculos) {
   }
 }
 
+const ANIO_ACTUAL = new Date().getFullYear()
+
 export function formatearPrecio(vehiculo) {
   if (!vehiculo?.precio) return 'Consultar precio'
   try {
@@ -146,13 +171,11 @@ export function formatearPrecio(vehiculo) {
   }
 }
 
-export function formatearKm(km) {
-  if (!km) return '0 km'
+export function formatearKm(km, anio) {
+  if (!km) {
+    return Number(anio) >= ANIO_ACTUAL - 1 ? '0 km' : 'Km s/d'
+  }
   return `${Number(km).toLocaleString('es-AR')} km`
-}
-
-export function etiquetaTipo(tipo) {
-  return tipo === 'moto' ? 'Moto' : 'Auto'
 }
 
 export function enlaceWhatsApp(vehiculo) {
@@ -162,15 +185,6 @@ export function enlaceWhatsApp(vehiculo) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`
 }
 
-export function enlaceUnidad(id) {
-  if (typeof window === 'undefined') return ''
-  const url = new URL(window.location.href)
-  url.hash = ''
-  if (id) url.searchParams.set('unidad', id)
-  else url.searchParams.delete('unidad')
-  return url.toString()
-}
-
 /** Compara sin acentos ni mayúsculas para que "citroen" encuentre "Citroën". */
 export function normalizarTexto(valor) {
   return String(valor ?? '')
@@ -178,18 +192,4 @@ export function normalizarTexto(valor) {
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .trim()
-}
-
-export function fechaCorta(iso) {
-  if (!iso) return ''
-  try {
-    return new Intl.DateTimeFormat('es-AR', {
-      day: '2-digit',
-      month: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(new Date(iso))
-  } catch {
-    return ''
-  }
 }

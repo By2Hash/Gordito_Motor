@@ -2,8 +2,6 @@
 // Lucian UX/UI Prompt #219 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#219
 // Lucian UX/UI Prompt #286 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#286
 import { useEffect, useState } from 'react'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { useHeaderScroll } from '../hooks/useHeaderScroll'
 import { enlaceWhatsApp, INSTAGRAM } from '../lib/catalogo'
 import { InstagramIcon, WhatsAppIcon } from './icons'
 import './Header.css'
@@ -12,7 +10,6 @@ const ENLACES = [
   { texto: 'Catálogo', destino: '#catalogo' },
   { texto: 'Autos', tipo: 'auto' },
   { texto: 'Motos', tipo: 'moto' },
-  { texto: 'Cómo comprar', destino: '#como-comprar' },
   { texto: 'Contacto', destino: '#contacto' },
 ]
 
@@ -23,9 +20,8 @@ function desplazarA(destino) {
   elemento.scrollIntoView({ behavior: reducido ? 'auto' : 'smooth', block: 'start' })
 }
 
-export function Header({ tema, alternarTema, onTipo, enDetalle }) {
+export function Header({ tema, alternarTema, onTipo }) {
   const [menuAbierto, setMenuAbierto] = useState(false)
-  const { headerRef, progressRef } = useHeaderScroll(menuAbierto || enDetalle)
 
   useEffect(() => {
     if (!menuAbierto) return undefined
@@ -56,7 +52,7 @@ export function Header({ tema, alternarTema, onTipo, enDetalle }) {
   }
 
   return (
-    <header className={`hd${menuAbierto ? ' is-menu' : ''}`} ref={headerRef}>
+    <header className="hd">
       <div className="hd-bar">
         <div className="container hd-inner">
           <a
@@ -88,7 +84,7 @@ export function Header({ tema, alternarTema, onTipo, enDetalle }) {
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram de Gordito Motors"
-              title="Seguinos en Instagram"
+              title="Instagram"
             >
               <InstagramIcon />
             </a>
@@ -145,7 +141,6 @@ export function Header({ tema, alternarTema, onTipo, enDetalle }) {
             </button>
           </div>
         </div>
-        <div className="hd-progress" ref={progressRef} aria-hidden="true" />
       </div>
 
       <div
@@ -155,16 +150,14 @@ export function Header({ tema, alternarTema, onTipo, enDetalle }) {
         inert={!menuAbierto}
       >
         <div className="hd-menu-in">
-          <p className="hd-menu-label">Menú</p>
           <ul className="hd-menu-list">
-            {ENLACES.map((enlace, indice) => (
-              <li key={enlace.texto} style={{ '--i': indice }}>
+            {ENLACES.map((enlace) => (
+              <li key={enlace.texto}>
                 <a
                   href={enlace.destino || '#catalogo'}
                   onClick={(evento) => irA(evento, enlace)}
                 >
-                  <span>{enlace.texto}</span>
-                  <ArrowRight aria-hidden="true" />
+                  {enlace.texto}
                 </a>
               </li>
             ))}
@@ -178,7 +171,7 @@ export function Header({ tema, alternarTema, onTipo, enDetalle }) {
               rel="noreferrer"
             >
               <WhatsAppIcon />
-              Escribinos por WhatsApp
+              WhatsApp
             </a>
             <a
               className="btn btn-ghost btn-block"
@@ -187,8 +180,7 @@ export function Header({ tema, alternarTema, onTipo, enDetalle }) {
               rel="noreferrer"
             >
               <InstagramIcon />
-              @gorditoautomotores
-              <ArrowUpRight aria-hidden="true" />
+              Instagram
             </a>
           </div>
         </div>

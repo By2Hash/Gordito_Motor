@@ -1,5 +1,4 @@
-/* Header construido con la mecánica de Lucian #212 (hide-on-scroll),
-   el interruptor de tema de #219 y el menú móvil de #286. */
+/* Header fijo simple: fondo plano y línea inferior. */
 .hd {
   position: fixed;
   inset: 0 0 auto;
@@ -7,27 +6,8 @@
 }
 
 .hd-bar {
-  position: relative;
-  z-index: 2;
-  background: transparent;
-  transition: transform 0.38s var(--ux-ease), background-color 0.3s,
-    box-shadow 0.3s, backdrop-filter 0.3s;
-}
-
-.hd.is-solid .hd-bar {
-  background: color-mix(in srgb, var(--ux-page) 82%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 1px 0 var(--ux-line), 0 10px 30px -24px var(--ux-shadow-strong);
-}
-
-.hd.is-menu .hd-bar {
-  background: var(--ux-surface);
-  box-shadow: 0 1px 0 var(--ux-line);
-}
-
-.hd.is-hide .hd-bar {
-  transform: translateY(-110%);
+  background: var(--ux-page);
+  border-bottom: 1px solid var(--ux-line);
 }
 
 .hd-inner {
@@ -41,88 +21,59 @@
   display: flex;
   align-items: center;
   flex: none;
-  transition: transform 0.3s var(--ux-spring), opacity 0.2s;
-}
-
-.hd-logo:hover {
-  transform: scale(1.02);
 }
 
 .hd-logo img {
-  height: 34px;
+  height: 30px;
   width: auto;
 }
 
 .hd-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 18px;
   margin-left: auto;
 }
 
 .hd-link {
-  position: relative;
-  padding: 8px 10px;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--ux-ink-2);
-  border-radius: 9px;
-  transition: color 0.2s, background-color 0.2s;
+  transition: color 0.2s;
 }
 
 .hd-link:hover {
   color: var(--ux-ink);
-  background: var(--ux-surface-2);
-}
-
-.hd-link::after {
-  content: '';
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 3px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--ux-accent);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 0.3s var(--ux-ease);
-}
-
-.hd-link:hover::after {
-  transform: scaleX(1);
 }
 
 .hd-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-left: 6px;
+  gap: 6px;
+  margin-left: 4px;
 }
 
 .hd-icon {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   flex: none;
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: 12px;
-  background: var(--ux-surface);
-  box-shadow: inset 0 0 0 1px var(--ux-line);
-  color: var(--ux-ink);
-  transition: background-color 0.2s, transform 0.3s var(--ux-spring),
-    box-shadow 0.2s;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ux-ink-2);
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .hd-icon:hover {
   background: var(--ux-surface-2);
-  transform: translateY(-1px);
+  color: var(--ux-ink);
 }
 
 .hd-icon svg {
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
 }
 
 .hd-ig {
@@ -142,7 +93,7 @@
   inset: 0;
   width: 18px;
   height: 18px;
-  transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.25s;
+  transition: transform 0.4s var(--ux-ease), opacity 0.2s;
 }
 
 .hd-sol {
@@ -166,38 +117,25 @@
 }
 
 .hd-wa svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
 }
 
-.hd-progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--ux-accent);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-.hd.is-solid .hd-progress {
-  opacity: 0.9;
-}
-
-/* Hamburguesa (mecánica de #286) */
+/* Hamburguesa */
 .hd-burger {
   display: none;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   flex: none;
   place-items: center;
   border: 0;
-  border-radius: 12px;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ux-ink);
+}
+
+.hd-burger:hover {
   background: var(--ux-surface-2);
-  box-shadow: inset 0 0 0 1px var(--ux-line);
 }
 
 .hd-burger span {
@@ -213,9 +151,8 @@
   width: 17px;
   height: 2px;
   border-radius: 1px;
-  background: var(--ux-ink);
-  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.2s,
-    top 0.35s;
+  background: currentColor;
+  transition: transform 0.25s var(--ux-ease), opacity 0.2s, top 0.25s;
 }
 
 .hd-burger i:nth-child(1) {
@@ -237,7 +174,6 @@
 
 .hd-burger[aria-expanded='true'] i:nth-child(2) {
   opacity: 0;
-  transform: scaleX(0.2);
 }
 
 .hd-burger[aria-expanded='true'] i:nth-child(3) {
@@ -254,35 +190,26 @@
   bottom: 0;
   z-index: 1;
   display: none;
-  background: var(--ux-surface);
+  background: var(--ux-page);
   border-top: 1px solid var(--ux-line);
-  clip-path: inset(0 0 100% 0);
+  opacity: 0;
   visibility: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
-  transition: clip-path 0.45s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.45s;
+  transition: opacity 0.2s, visibility 0s 0.2s;
 }
 
 .hd-menu.is-open {
-  clip-path: inset(0 0 0 0);
+  opacity: 1;
   visibility: visible;
-  transition: clip-path 0.45s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s;
+  transition: opacity 0.2s, visibility 0s;
 }
 
 .hd-menu-in {
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  padding: 20px 20px 28px;
-}
-
-.hd-menu-label {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--ux-ink-3);
-  margin: 4px 0 10px;
+  padding: 16px 20px 28px;
 }
 
 .hd-menu-list {
@@ -291,61 +218,25 @@
   margin: 0;
 }
 
-.hd-menu-list li {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.3s, transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1);
-  transition-delay: calc(var(--i) * 0.05s + 0.05s);
-}
-
-.hd-menu.is-open .hd-menu-list li {
-  opacity: 1;
-  transform: none;
-}
-
 .hd-menu-list a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  height: 58px;
+  height: 52px;
   border-bottom: 1px solid var(--ux-line);
-  font-family: var(--font-display);
-  font-size: 23px;
-  font-weight: 850;
-  letter-spacing: -0.035em;
+  font-size: 17px;
+  font-weight: 700;
   color: var(--ux-ink);
 }
 
-.hd-menu-list a svg {
-  width: 18px;
-  height: 18px;
-  color: var(--ux-ink-3);
-  transition: transform 0.3s var(--ux-spring), color 0.2s;
-}
-
-.hd-menu-list a:hover svg,
-.hd-menu-list a:focus-visible svg {
-  transform: translateX(4px);
-  color: var(--ux-accent);
+.hd-menu-list a:hover {
+  color: var(--ux-accent-text);
 }
 
 .hd-menu-foot {
   margin-top: auto;
-  padding-top: 30px;
+  padding-top: 28px;
   display: grid;
-  gap: 10px;
-}
-
-@media (max-width: 1080px) {
-  .hd-link {
-    padding: 8px 7px;
-    font-size: 13.5px;
-  }
-
-  .hd-nav {
-    gap: 0;
-  }
+  gap: 8px;
 }
 
 @media (max-width: 980px) {
@@ -354,26 +245,23 @@
   }
 
   .hd-wa {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     padding: 0;
   }
 
   .hd-wa svg {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
   }
 }
 
 @media (max-width: 900px) {
   :root {
-    --hd-h: 64px;
+    --hd-h: 60px;
   }
 
-  .hd-nav {
-    display: none;
-  }
-
+  .hd-nav,
   .hd-ig {
     display: none;
   }
@@ -388,16 +276,6 @@
 
   .hd-menu {
     display: block;
-  }
-
-  .hd-logo img {
-    height: 29px;
-  }
-}
-
-@media (max-width: 380px) {
-  .hd-actions {
-    gap: 6px;
   }
 
   .hd-logo img {

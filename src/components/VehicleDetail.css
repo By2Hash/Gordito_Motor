@@ -1,16 +1,14 @@
-/* Lucian UX/UI Prompt #273 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#273
-   Adaptado: panel lateral de detalle de unidad para Gordito Motors. */
+/* Panel de detalle basado en Lucian #273, versión plana. */
 .vd-root {
   position: fixed;
   inset: 0;
   z-index: 80;
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: rgba(10, 10, 20, 0.12);
+  justify-content: flex-end;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.3s var(--ux-ease);
+  transition: opacity 0.2s var(--ux-ease);
 }
 
 .vd-root.is-open {
@@ -21,51 +19,46 @@
 .vd-ov {
   position: absolute;
   inset: 0;
-  background: rgba(10, 10, 20, 0.35);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(12, 11, 15, 0.4);
   cursor: default;
 }
 
 .vd-panel {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  bottom: 8px;
-  width: min(420px, 92vw);
-  max-height: calc(100% - 16px);
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  border-radius: 22px;
-  background: var(--ux-surface);
-  box-shadow: 0 0 0 1px var(--ux-line), -16px 0 40px -18px var(--ux-shadow-strong);
-  transform: translateX(calc(100% + 16px));
-  transition: transform 0.45s cubic-bezier(0.3, 1.1, 0.4, 1), opacity 0.3s;
-  overflow: hidden;
+  width: min(400px, 100vw);
+  max-height: 100dvh;
+  height: 100dvh;
+  padding: 10px;
+  background: var(--ux-page);
+  border-left: 1px solid var(--ux-line);
+  transform: translateX(24px);
   opacity: 0;
-  pointer-events: none;
+  transition: transform 0.25s var(--ux-ease), opacity 0.2s;
 }
 
 .vd-root.is-open .vd-panel {
   transform: none;
   opacity: 1;
-  pointer-events: auto;
 }
 
 .vd-toolbar {
   display: flex;
   align-items: center;
-  gap: 3px;
-  padding: 10px 10px 6px;
+  gap: 4px;
+  padding: 2px 2px 10px;
+  flex: none;
 }
 
 .vd-btn {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   flex: none;
   border: 0;
-  border-radius: 8px;
-  background: var(--ux-surface-2);
+  border-radius: 7px;
+  background: transparent;
   color: var(--ux-ink-2);
   display: grid;
   place-items: center;
@@ -74,157 +67,96 @@
 }
 
 .vd-btn:hover:not(:disabled) {
-  background: var(--ux-surface-3);
+  background: var(--ux-surface-2);
   color: var(--ux-ink);
 }
 
 .vd-btn:disabled {
-  opacity: 0.35;
+  opacity: 0.3;
   cursor: default;
-}
-
-.vd-btn svg {
-  width: 11px;
-  height: 11px;
 }
 
 .vd-index {
   margin-right: auto;
-  margin-left: 6px;
-  font-size: 10px;
-  font-weight: 800;
+  margin-left: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
   color: var(--ux-ink-3);
   font-variant-numeric: tabular-nums;
 }
 
-.vd-close svg {
-  width: 14px;
-  height: 14px;
+.vd-close {
+  margin-left: auto;
 }
 
 .vd-body {
-  position: relative;
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 2px 8px;
+}
+
+.vd-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
   overflow: hidden;
-  padding: 6px 14px 14px;
+  background: var(--ux-surface-2);
+  border: 1px solid var(--ux-line);
 }
 
-.vd-page {
-  transition: transform 0.4s cubic-bezier(0.3, 1.1, 0.4, 1), opacity 0.3s;
-}
-
-.vd-page > * {
-  animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vd-root,
-  .vd-panel,
-  .vd-body,
-  .vd-page {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-
-/* Contenido del detalle */
-.vd-chip-top {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-  flex-wrap: wrap;
-}
-
-.vd-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 999px;
-  background: rgba(20, 18, 20, 0.48);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  color: #fff;
-}
-
-.vd-chip-type {
-  background: var(--ux-accent);
-  box-shadow: 0 0 0 1px var(--ux-line);
-}
-
-.vd-chip-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ux-accent-2);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.16);
+.vd-photo .vimg {
+  position: absolute;
+  inset: 0;
 }
 
 .vd-info {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  padding: 16px 2px 2px;
 }
 
 .vd-brand {
   font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.2em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--ux-ink-3);
 }
 
 .vd-model {
   margin: 4px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(19px, 2.1vw, 24px);
-  font-weight: 850;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
-  color: #fff;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--ux-ink);
 }
 
 .vd-meta {
   display: flex;
-  gap: 4px;
-  margin-top: 4px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.76);
+  gap: 5px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--ux-ink-2);
   flex-wrap: wrap;
 }
 
 .vd-price {
   margin-top: 14px;
-  font-size: clamp(19px, 2vw, 23px);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ux-ink);
 }
 
 .vd-desc {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.vd-desc-title {
-  font-size: 10px;
-  font-weight: 850;
-  color: rgba(255, 255, 255, 0.76);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-.vd-desc-text {
-  margin-top: 4px;
-  font-size: 13px;
+  margin-top: 12px;
+  font-size: 13.5px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--ux-ink-2);
 }
 
 .vd-btn-wa {
@@ -233,50 +165,55 @@
   justify-content: center;
   gap: 8px;
   width: 100%;
-  height: 48px;
-  margin-top: 16px;
-  border: 0;
-  border-radius: 999px;
+  height: 46px;
+  margin-top: 18px;
+  border-radius: 9px;
   background: var(--ux-wa);
   color: var(--ux-wa-ink);
-  font-size: 14.5px;
-  font-weight: 750;
-  letter-spacing: -0.01em;
-  cursor: pointer;
-  box-shadow: 0 14px 26px -18px var(--ux-wa);
-  transition: transform 0.3s var(--ux-spring), box-shadow 0.2s;
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: none;
+  transition: opacity 0.2s;
 }
 
 .vd-btn-wa:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 18px 32px -14px var(--ux-wa);
+  opacity: 0.9;
 }
 
-.vd-btn-wa:active {
-  transform: scale(0.97);
-}
-
-.vd-wa-ic {
-  width: 18px;
-  height: 18px;
+.vd-btn-wa svg {
+  width: 17px;
+  height: 17px;
   flex: none;
 }
 
-/* Sombra inferior en la foto para que el texto destaque (igual que Hero) */
-.vd-page .vimg {
-  position: relative;
+@media (min-width: 641px) {
+  .vd-panel {
+    border-radius: 14px;
+    height: calc(100dvh - 20px);
+    max-height: 720px;
+    margin-right: 10px;
+    border: 1px solid var(--ux-line);
+  }
 }
 
-.vd-page .vimg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(14, 11, 12, 0.88) 0%,
-    rgba(14, 11, 12, 0.42) 42%,
-    rgba(14, 11, 12, 0) 72%
-  );
-  pointer-events: none;
+@media (max-width: 640px) {
+  .vd-root {
+    align-items: flex-end;
+  }
+
+  .vd-panel {
+    height: auto;
+    max-height: 92dvh;
+    border-radius: 14px 14px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--ux-line);
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-root,
+  .vd-panel {
+    transition: none !important;
+  }
 }

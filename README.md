@@ -8,7 +8,7 @@ Catálogo web de autos y motos. La gente ve las unidades con su descripción y, 
 |---|---|---|
 | Frontend | React + Vite | Interfaz del catálogo |
 | PWA | `vite-plugin-pwa` | Instalable en el celular y uso offline |
-| Datos | Google Sheets (CSV publicado) | "Base de datos" editable por el cliente |
+| Datos | Google Sheets (export CSV) | "Base de datos" editable por el cliente |
 | Parseo | `papaparse` | Convertir el CSV a objetos JS |
 | Hosting | Cloudflare Pages | Deploy gratis y automático |
 | Versionado | Git + GitHub | Código y deploy continuo |
@@ -58,7 +58,9 @@ Una sola pestaña, una fila por vehículo, con estas columnas (los nombres deben
 ### 1. Preparar los datos (una sola vez)
 1. Limpiar el Excel según la estructura de arriba.
 2. Subirlo a Google Sheets (*Archivo → Importar*).
-3. Publicar: *Archivo → Compartir → Publicar en la web* → elegir la pestaña → formato **CSV** → copiar la URL.
+3. Compartir: *Archivo → Compartir → Cualquier persona con el enlace*. La app descarga la hoja como CSV desde la URL de edición (`/edit?gid=0`); también acepta una URL publicada (`/pubhtml`).
+
+> Si la hoja deja de ser accesible públicamente, el catálogo usa la última copia guardada en el dispositivo y muestra un aviso con el botón de reintentar.
 
 ### 2. Desarrollo
 ```bash
@@ -129,8 +131,8 @@ Los cambios se ven en la web en pocos minutos (Google cachea el CSV). **No hace 
 
 ## Pendientes / ideas futuras
 
-- [ ] Filtros por tipo, marca, rango de precio y año
+- [x] Filtros por tipo, marca y búsqueda
+- [x] Botón de WhatsApp general (consulta sin unidad específica)
 - [ ] Galería con varias fotos por unidad
-- [ ] Botón de WhatsApp general (consulta sin unidad específica)
 - [ ] Compartir una unidad con link directo
 - [ ] Migrar a Neon + panel de admin si el volumen crece

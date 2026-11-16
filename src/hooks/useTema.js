@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import { flushSync } from 'react-dom'
 
 const CLAVE = 'gordito:tema'
 
@@ -27,34 +26,9 @@ export function useTema() {
     }
   }, [tema])
 
-  const alternar = useCallback(
-    (evento) => {
-      const siguiente = tema === 'dark' ? 'light' : 'dark'
-      const boton = evento?.currentTarget
-      const caja = boton?.getBoundingClientRect()
-      const x = caja ? caja.left + caja.width / 2 : window.innerWidth / 2
-      const y = caja ? caja.top + caja.height / 2 : 0
-      const radio = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y),
-      )
-      const raiz = document.documentElement
-      raiz.style.setProperty('--vt-x', `${x}px`)
-      raiz.style.setProperty('--vt-y', `${y}px`)
-      raiz.style.setProperty('--vt-r', `${radio}px`)
-
-      const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (!document.startViewTransition || reducido) {
-        setTema(siguiente)
-        return
-      }
-
-      document.startViewTransition(() => {
-        flushSync(() => setTema(siguiente))
-      })
-    },
-    [tema],
-  )
+  const alternar = useCallback(() => {
+    setTema((actual) => (actual === 'dark' ? 'light' : 'dark'))
+  }, [])
 
   return { tema, alternar }
 }

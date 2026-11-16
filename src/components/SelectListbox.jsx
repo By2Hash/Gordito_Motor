@@ -4,16 +4,14 @@ import { Check, ChevronDown } from 'lucide-react'
 import './SelectListbox.css'
 
 /**
- * Listbox de #031 adaptado a los filtros del catálogo: misma apertura,
- * resaltado deslizante, teclado y búsqueda por letra.
+ * Listbox de #031 adaptado a los filtros del catálogo: apertura, teclado y
+ * búsqueda por letra, con estilos planos.
  */
-export function SelectListbox({ etiqueta, valor, opciones, onCambiar, icono }) {
+export function SelectListbox({ etiqueta, valor, opciones, onCambiar }) {
   const id = useId()
   const raizRef = useRef(null)
   const botonRef = useRef(null)
   const listaRef = useRef(null)
-  const resaltadoRef = useRef(null)
-  const valorRef = useRef(null)
   const itemsRef = useRef([])
   const escritoRef = useRef('')
   const temporizadorRef = useRef(null)
@@ -32,9 +30,6 @@ export function SelectListbox({ etiqueta, valor, opciones, onCambiar, icono }) {
     setActivo(indice)
     const lista = listaRef.current
     const item = itemsRef.current[indice]
-    if (resaltadoRef.current) {
-      resaltadoRef.current.style.setProperty('--i', indice)
-    }
     if (lista && item) {
       const arriba = item.offsetTop - 6
       const abajo = arriba + item.offsetHeight + 6
@@ -62,18 +57,6 @@ export function SelectListbox({ etiqueta, valor, opciones, onCambiar, icono }) {
     const opcion = opciones[indice]
     if (!opcion) return
     onCambiar(opcion.valor)
-    if (
-      valorRef.current?.animate &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      valorRef.current.animate(
-        [
-          { transform: 'translateY(8px)', opacity: 0 },
-          { transform: 'none', opacity: 1 },
-        ],
-        { duration: 380, easing: 'cubic-bezier(.34,1.45,.64,1)' },
-      )
-    }
     cerrar(true)
   }
 
@@ -132,7 +115,7 @@ export function SelectListbox({ etiqueta, valor, opciones, onCambiar, icono }) {
 
   return (
     <div className={`pick${abierto ? ' is-open' : ''}`} ref={raizRef}>
-      <span className="pick-lab" id={`${id}-lab`}>
+      <span className="sr-only" id={`${id}-lab`}>
         {etiqueta}
       </span>
       <button
@@ -151,12 +134,8 @@ export function SelectListbox({ etiqueta, valor, opciones, onCambiar, icono }) {
           }
         }}
       >
-        <span className="pick-ic" aria-hidden="true">
-          {icono}
-        </span>
-        <span className="pick-v" ref={valorRef} id={`${id}-valor`}>
+        <span className="pick-v" id={`${id}-valor`}>
           <b>{actual.etiqueta}</b>
-          {actual.meta && <small>{actual.meta}</small>}
         </span>
         <ChevronDown className="pick-car" aria-hidden="true" />
       </button>
@@ -176,7 +155,6 @@ export function SelectListbox({ etiqueta, valor, opciones, onCambiar, icono }) {
           }, 0)
         }}
       >
-        <li className="pick-hl" role="presentation" aria-hidden="true" ref={resaltadoRef} />
         {opciones.map((opcion, indice) => (
           <li
             key={opcion.valor}
@@ -186,6 +164,7 @@ export function SelectListbox({ etiqueta, valor, opciones, onCambiar, icono }) {
             }}
             role="option"
             aria-selected={opcion.valor === valor}
+            data-active={indice === activo}
             className="pick-o"
             onPointerMove={() => {
               if (activo !== indice) marcar(indice)
@@ -193,7 +172,6 @@ export function SelectListbox({ etiqueta, valor, opciones, onCambiar, icono }) {
             onClick={() => elegir(indice)}
           >
             <span className="pick-o-label">{opcion.etiqueta}</span>
-            {opcion.meta && <small>{opcion.meta}</small>}
             <Check className="pick-ck" aria-hidden="true" />
           </li>
         ))}

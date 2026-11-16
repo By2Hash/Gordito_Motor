@@ -15,6 +15,12 @@ dist-ssr
 .env.*
 !.env.example
 
+# Herramientas locales
+.opencode/
+
+# Referencias de diseño (no forman parte de la app)
+references/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

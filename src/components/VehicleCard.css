@@ -1,5 +1,4 @@
 .vcard {
-  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -10,130 +9,33 @@
   color: var(--ux-ink);
   text-align: left;
   overflow: hidden;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
-  transition: transform 0.35s var(--ux-spring), box-shadow 0.3s,
-    border-color 0.2s;
+  transition: border-color 0.2s;
 }
 
 .vcard:hover {
-  transform: translateY(-4px);
-  border-color: var(--ux-line-2);
-  box-shadow: 0 26px 54px -36px var(--ux-shadow-strong);
-}
-
-.vcard:active {
-  transform: scale(0.995);
+  border-color: var(--ux-ink-3);
 }
 
 .vcard-media {
-  position: relative;
   display: block;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--ux-surface-2);
-}
-
-.vcard-media .vimg {
-  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.vcard:hover .vcard-media .vimg {
-  transform: scale(1.045);
-}
-
-.vcard-tags {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.vcard-tag {
-  display: inline-flex;
-  align-items: center;
-  height: 24px;
-  padding: 0 9px;
-  border-radius: 999px;
-  background: rgba(18, 16, 18, 0.55);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff;
-}
-
-.vcard-tag-accent {
-  background: var(--ux-accent);
-  box-shadow: none;
-  color: var(--ux-accent-ink);
-}
-
-.vcard-hint {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 30px;
-  padding: 0 11px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  color: #17151a;
-  font-size: 11.5px;
-  font-weight: 750;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.25s, transform 0.35s var(--ux-spring);
-}
-
-.vcard-hint svg {
-  width: 13px;
-  height: 13px;
-}
-
-.vcard:hover .vcard-hint,
-.vcard:focus-visible .vcard-hint {
-  opacity: 1;
-  transform: none;
+  border-bottom: 1px solid var(--ux-line);
 }
 
 .vcard-body {
   display: flex;
   flex-direction: column;
-  padding: 15px 17px 17px;
-}
-
-.vcard-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  padding: 13px 14px 15px;
 }
 
 .vcard-brand {
   font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ux-ink-3);
-}
-
-.vcard-estado {
-  flex: none;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--ux-mint) 13%, transparent);
-  font-size: 9.5px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ux-mint);
+  color: var(--ux-ink-3);
 }
 
 .vcard-model {
@@ -141,92 +43,25 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  margin-top: 4px;
+  margin-top: 3px;
   font-family: var(--font-display);
-  font-size: 17.5px;
-  font-weight: 800;
-  line-height: 1.28;
-  letter-spacing: -0.025em;
-  color: var(--ux-ink);
+  font-size: 16.5px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
-.vcard-specs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px 12px;
-  margin-top: 10px;
-}
-
-.vcard-specs > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 11.5px;
-  font-weight: 600;
+.vcard-meta {
+  margin-top: 6px;
+  font-size: 12.5px;
   color: var(--ux-ink-2);
-  white-space: nowrap;
-}
-
-.vcard-specs svg {
-  width: 13.5px;
-  height: 13.5px;
-  flex: none;
-  color: var(--ux-ink-3);
-}
-
-.vcard-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--ux-line-2);
 }
 
 .vcard-price {
+  margin-top: 12px;
   font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 900;
-  letter-spacing: -0.035em;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
   color: var(--ux-ink);
-}
-
-.vcard-arrow {
-  width: 32px;
-  height: 32px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--ux-surface-2);
-  color: var(--ux-ink);
-  transition: background-color 0.25s, color 0.25s, transform 0.3s var(--ux-spring);
-}
-
-.vcard-arrow svg {
-  width: 15px;
-  height: 15px;
-}
-
-.vcard:hover .vcard-arrow {
-  background: var(--ux-accent);
-  color: var(--ux-accent-ink);
-  transform: translateX(2px);
-}
-
-@media (hover: none) {
-  .vcard-hint {
-    display: none;
-  }
-}
-
-@media (max-width: 440px) {
-  .vcard-model {
-    font-size: 16.5px;
-  }
-
-  .vcard-price {
-    font-size: 17px;
-  }
 }
