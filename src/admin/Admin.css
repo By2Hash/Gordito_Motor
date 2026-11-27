@@ -1,0 +1,839 @@
+/* Panel de administración de Gordito Motors. Usa los mismos tokens que el catálogo. */
+.ad {
+  min-height: 100dvh;
+  background: var(--ux-page);
+  font-size: 14.5px;
+}
+
+.ad-wrap {
+  width: min(100% - 32px, 1040px);
+  margin-inline: auto;
+}
+
+.ad-center {
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.ad-card {
+  width: min(100%, 420px);
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--ux-surface);
+  border: 1px solid var(--ux-line);
+  box-shadow: 0 10px 40px -20px var(--ux-shadow-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ad-card h1 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.ad-card p {
+  color: var(--ux-ink-2);
+}
+
+.ad-login-logo {
+  width: 160px;
+  height: auto;
+}
+
+/* Encabezado ------------------------------------------------------------- */
+.ad-hd {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--ux-page) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ux-line);
+}
+
+.ad-hd-in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+}
+
+.ad-logo img {
+  height: 30px;
+  width: auto;
+}
+
+.ad-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ux-accent-soft);
+  color: var(--ux-accent-text);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.ad-hd-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.ad-main {
+  padding: 24px 0 64px;
+}
+
+.ad-title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.ad-title h1 {
+  font-size: 28px;
+  letter-spacing: -0.035em;
+}
+
+.ad-title p {
+  color: var(--ux-ink-3);
+  font-size: 13px;
+}
+
+/* Botones ---------------------------------------------------------------- */
+.ad-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid var(--ux-line-2);
+  background: var(--ux-surface);
+  color: var(--ux-ink);
+  font-size: 13.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.ad-btn:hover:not(:disabled) {
+  background: var(--ux-surface-2);
+}
+
+.ad-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ad-btn-primary {
+  background: var(--ux-accent);
+  border-color: var(--ux-accent);
+  color: var(--ux-accent-ink);
+}
+
+.ad-btn-primary:hover:not(:disabled) {
+  background: var(--ux-accent);
+  opacity: 0.9;
+}
+
+.ad-btn-ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.ad-btn-icon {
+  width: 38px;
+  padding: 0;
+}
+
+.ad-btn-sm {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+.ad-btn-block {
+  width: 100%;
+  height: 44px;
+}
+
+.ad-btn-danger {
+  color: var(--ux-danger);
+}
+
+.ad-btn-danger-solid {
+  background: var(--ux-danger);
+  border-color: var(--ux-danger);
+  color: #fff;
+}
+
+.ad-btn-danger-solid:hover:not(:disabled) {
+  background: var(--ux-danger);
+  opacity: 0.9;
+}
+
+.ad-spin {
+  animation: ad-spin 0.9s linear infinite;
+}
+
+@keyframes ad-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Barra de herramientas -------------------------------------------------- */
+.ad-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.ad-search {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--ux-line-2);
+  background: var(--ux-surface);
+  color: var(--ux-ink-3);
+}
+
+.ad-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ux-ink);
+}
+
+.ad-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ux-danger) 12%, transparent);
+  color: var(--ux-danger);
+  font-weight: 600;
+}
+
+.ad-empty {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--ux-ink-3);
+}
+
+/* Lista de unidades ------------------------------------------------------ */
+.ad-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.ad-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--ux-surface);
+  border: 1px solid var(--ux-line);
+}
+
+.ad-item.is-hidden {
+  opacity: 0.6;
+}
+
+.ad-thumb {
+  flex: none;
+  width: 84px;
+  height: 63px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: var(--ux-surface-2);
+  color: var(--ux-ink-3);
+}
+
+.ad-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ad-item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ad-item-info strong {
+  font-size: 14.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ad-item-top {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.ad-item-meta {
+  font-size: 13px;
+  color: var(--ux-ink-2);
+}
+
+.ad-code {
+  font-size: 11.5px;
+  color: var(--ux-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-item-actions {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+
+.ad-chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ux-surface-2);
+  color: var(--ux-ink-2);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ad-chip-off,
+.ad-chip-borrar {
+  background: color-mix(in srgb, var(--ux-danger) 14%, transparent);
+  color: var(--ux-danger);
+}
+
+.ad-chip-nuevo {
+  background: color-mix(in srgb, var(--ux-mint) 16%, transparent);
+  color: var(--ux-mint);
+}
+
+.ad-chip-modificado {
+  background: color-mix(in srgb, var(--ux-warn) 18%, transparent);
+  color: var(--ux-warn);
+}
+
+/* Diálogos --------------------------------------------------------------- */
+.ad-dialog-root {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.ad-dialog-ov {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 11, 15, 0.45);
+}
+
+.ad-dialog {
+  position: relative;
+  width: min(100%, 460px);
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: var(--ux-page);
+  border: 1px solid var(--ux-line);
+  box-shadow: 0 30px 80px -30px var(--ux-shadow-strong);
+  outline: 0;
+}
+
+.ad-dialog.is-wide {
+  width: min(100%, 760px);
+}
+
+.ad-dialog-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 10px 20px;
+  border-bottom: 1px solid var(--ux-line);
+}
+
+.ad-dialog-hd h2 {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.ad-dialog-body {
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ad-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ad-sticky {
+  position: sticky;
+  bottom: -20px;
+  margin: 0 -20px -20px;
+  padding: 12px 20px;
+  background: var(--ux-page);
+  border-top: 1px solid var(--ux-line);
+}
+
+.ad-muted {
+  color: var(--ux-ink-3);
+  font-size: 13px;
+}
+
+.ad-error {
+  color: var(--ux-danger);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+/* Formulario ------------------------------------------------------------- */
+.ad-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ad-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ad-span-2 {
+  grid-column: 1 / -1;
+}
+
+.ad-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ad-field > span {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ux-ink-2);
+}
+
+.ad-field input,
+.ad-field textarea,
+.ad-field select,
+.ad-inline input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--ux-line-2);
+  background: var(--ux-surface);
+  color: var(--ux-ink);
+  outline: 0;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.ad-field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.ad-field input:focus,
+.ad-field textarea:focus,
+.ad-field select:focus,
+.ad-inline input:focus {
+  border-color: var(--ux-accent);
+  box-shadow: 0 0 0 3px var(--ux-accent-soft);
+}
+
+.ad-price {
+  display: flex;
+  gap: 6px;
+}
+
+.ad-price select {
+  width: auto;
+  flex: none;
+}
+
+.ad-seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 10px;
+  background: var(--ux-surface-2);
+  border: 1px solid var(--ux-line);
+  align-self: flex-start;
+}
+
+.ad-seg label {
+  padding: 6px 14px;
+  border-radius: 7px;
+  font-weight: 650;
+  font-size: 13px;
+  color: var(--ux-ink-2);
+  cursor: pointer;
+}
+
+.ad-seg label.is-on {
+  background: var(--ux-surface);
+  color: var(--ux-ink);
+  box-shadow: 0 1px 3px var(--ux-shadow);
+}
+
+.ad-seg label:has(input:focus-visible) {
+  outline: 2px solid var(--ux-accent);
+}
+
+.ad-seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ad-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ad-block h3 {
+  font-size: 15px;
+}
+
+.ad-inline {
+  display: flex;
+  gap: 8px;
+}
+
+/* Fotos */
+.ad-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.ad-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ux-surface-2);
+  border: 1px solid var(--ux-line);
+}
+
+.ad-photo.is-main {
+  border: 2px solid var(--ux-accent);
+}
+
+.ad-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ad-photo-tag {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--ux-accent);
+  color: var(--ux-accent-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.ad-photo-actions {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+}
+
+.ad-photo-actions button {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  color: #17151a;
+  cursor: pointer;
+}
+
+.ad-photo-actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.ad-photo-add,
+.ad-photo-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--ux-ink-2);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.ad-photo-add {
+  border: 1.5px dashed var(--ux-line-2);
+  cursor: pointer;
+}
+
+.ad-photo-add:hover {
+  border-color: var(--ux-accent);
+  color: var(--ux-accent-text);
+}
+
+.ad-photo-loading {
+  animation: ad-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ad-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Características */
+.ad-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ad-tags li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px 4px 11px;
+  border-radius: 999px;
+  background: var(--ux-accent-soft);
+  color: var(--ux-accent-text);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.ad-tags button {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ad-tags button:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.ad-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ad-suggest button {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px dashed var(--ux-line-2);
+  background: transparent;
+  color: var(--ux-ink-2);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ad-suggest button:hover {
+  border-color: var(--ux-accent);
+  color: var(--ux-accent-text);
+}
+
+/* Importación ------------------------------------------------------------ */
+.ad-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ad-stat {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--ux-surface);
+  border: 1px solid var(--ux-line);
+  font-size: 13px;
+  color: var(--ux-ink-2);
+}
+
+.ad-stat b {
+  font-size: 17px;
+  color: var(--ux-ink);
+  margin-right: 3px;
+}
+
+.ad-stat-new b {
+  color: var(--ux-mint);
+}
+
+.ad-stat-mod b {
+  color: var(--ux-warn);
+}
+
+.ad-stat-del b {
+  color: var(--ux-danger);
+}
+
+.ad-preview {
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--ux-line);
+  border-radius: 10px;
+  background: var(--ux-surface);
+}
+
+.ad-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ad-preview th,
+.ad-preview td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--ux-line);
+  vertical-align: top;
+}
+
+.ad-preview th {
+  position: sticky;
+  top: 0;
+  background: var(--ux-surface-2);
+  font-size: 12px;
+  color: var(--ux-ink-2);
+}
+
+/* Aviso flotante --------------------------------------------------------- */
+.ad-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 60;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--ux-ink);
+  color: var(--ux-page);
+  font-weight: 650;
+  box-shadow: 0 12px 30px -10px var(--ux-shadow-strong);
+  animation: ad-toast 0.25s var(--ux-ease);
+}
+
+.ad-toast-error {
+  background: var(--ux-danger);
+  color: #fff;
+}
+
+@keyframes ad-toast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+}
+
+@media (max-width: 640px) {
+  .ad-hd-actions .ad-btn span,
+  .ad-badge {
+    display: none;
+  }
+
+  .ad-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ad-item {
+    flex-wrap: wrap;
+  }
+
+  .ad-thumb {
+    width: 72px;
+    height: 54px;
+  }
+
+  .ad-item-actions {
+    width: 100%;
+    justify-content: flex-end;
+    border-top: 1px solid var(--ux-line);
+    padding-top: 6px;
+  }
+
+  .ad-dialog-root {
+    padding: 0;
+    align-items: end;
+  }
+
+  .ad-dialog,
+  .ad-dialog.is-wide {
+    width: 100%;
+    max-height: 94dvh;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .ad-toolbar .ad-btn:not(.ad-btn-icon) {
+    flex: 1;
+  }
+}

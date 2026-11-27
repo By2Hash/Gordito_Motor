@@ -1,7 +1,7 @@
 // Lucian UX/UI Prompt #273 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#273
 // Adaptado: panel de detalle de unidad para Gordito Motors.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { enlaceWhatsApp, formatearPrecio, formatearKm } from '../lib/catalogo'
 import { WhatsAppIcon } from './icons'
 import { VehicleImage } from './VehicleImage'
@@ -11,6 +11,12 @@ export function VehicleDetail({ vehiculo, vehiculos, onCerrar, onCambiarVehiculo
   const rootRef = useRef(null)
   const cerrarRef = useRef(null)
   const [abierto, setAbierto] = useState(false)
+  const fotos = vehiculo.fotos?.length ? vehiculo.fotos : [vehiculo.foto].filter(Boolean)
+  const [fotoActual, setFotoActual] = useState({ id: vehiculo.id, indice: 0 })
+  // Al cambiar de unidad, la galería vuelve a la primera foto.
+  const indiceFoto = fotoActual.id === vehiculo.id ? fotoActual.indice : 0
+  const moverFoto = (paso) =>
+    setFotoActual({ id: vehiculo.id, indice: (indiceFoto + paso + fotos.length) % fotos.length })
 
   const indice = useMemo(
     () => vehiculos.findIndex((v) => v.id === vehiculo.id),
@@ -133,12 +139,54 @@ export function VehicleDetail({ vehiculo, vehiculos, onCerrar, onCambiarVehiculo
         <div className="vd-body">
           <div className="vd-photo">
             <VehicleImage
-              src={vehiculo.foto}
-              alt={`${vehiculo.marca} ${vehiculo.modelo} ${vehiculo.anio}`}
+              key={fotos[indiceFoto] || 'sin-foto'}
+              src={fotos[indiceFoto]}
+              alt={`${vehiculo.marca} ${vehiculo.modelo} ${vehiculo.anio}, foto ${indiceFoto + 1} de ${fotos.length || 1}`}
               tipo={vehiculo.tipo}
               prioridad
             />
+            {fotos.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  className="vd-gal-nav vd-gal-prev"
+                  aria-label="Foto anterior"
+                  onClick={() => moverFoto(-1)}
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  className="vd-gal-nav vd-gal-next"
+                  aria-label="Foto siguiente"
+                  onClick={() => moverFoto(1)}
+                >
+                  <ChevronRight size={18} />
+                </button>
+                <span className="vd-gal-count">
+                  {indiceFoto + 1} / {fotos.length}
+                </span>
+              </>
+            )}
           </div>
+
+          {fotos.length > 1 && (
+            <div className="vd-thumbs" role="list" aria-label="Fotos de la unidad">
+              {fotos.map((url, i) => (
+                <button
+                  key={url}
+                  type="button"
+                  role="listitem"
+                  className={`vd-thumb${i === indiceFoto ? ' is-active' : ''}`}
+                  aria-label={`Ver foto ${i + 1}`}
+                  aria-current={i === indiceFoto}
+                  onClick={() => setFotoActual({ id: vehiculo.id, indice: i })}
+                >
+                  <img src={url} alt="" loading="lazy" decoding="async" />
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="vd-info">
             <span className="vd-brand">{vehiculo.marca}</span>
@@ -151,6 +199,17 @@ export function VehicleDetail({ vehiculo, vehiculos, onCerrar, onCambiarVehiculo
               <span>{vehiculo.color}</span>
             </div>
             <div className="vd-price">{formatearPrecio(vehiculo)}</div>
+
+            {vehiculo.caracteristicas?.length > 0 && (
+              <ul className="vd-feats" aria-label="Características">
+                {vehiculo.caracteristicas.map((c) => (
+                  <li key={c}>
+                    <Check size={13} aria-hidden="true" />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            )}
 
             {vehiculo.descripcion && <p className="vd-desc">{vehiculo.descripcion}</p>}
 

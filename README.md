@@ -1,6 +1,12 @@
 # Catálogo Gordito Automotores
 
-Catálogo web de autos y motos. La gente ve las unidades con su descripción y, con un botón, envía una consulta por WhatsApp con un mensaje predefinido. El cliente administra el catálogo desde Google Sheets, sin tocar código.
+Catálogo web de autos y motos. La gente ve las unidades con fotos, características y descripción y, con un botón, le escribe al vendedor por WhatsApp con los datos de la unidad ya cargados en el mensaje.
+
+El dueño administra el catálogo de tres formas, y las tres quedan sincronizadas porque usan la misma planilla de Google Sheets:
+
+1. **Panel `/admin`** (con contraseña): cargar, editar, ocultar o borrar unidades y subir fotos desde la compu o el celular.
+2. **Directamente en la planilla de Google Sheets**: lo que cambie ahí se ve en la web y en el panel.
+3. **Con su Excel**: desde el panel puede *importar* un `.xlsx` (el catálogo queda igual que el Excel: agrega, modifica y borra) y *descargar* el catálogo actual como `.xlsx`.
 
 ## Stack
 
@@ -13,19 +19,23 @@ Catálogo web de autos y motos. La gente ve las unidades con su descripción y, 
 | Hosting | Cloudflare Pages | Deploy gratis y automático |
 | Versionado | Git + GitHub | Código y deploy continuo |
 | Contacto | `wa.me` (link de WhatsApp) | Botón de consulta, sin backend |
+| API del panel | Google Apps Script (`apps-script/Code.gs`) | Alta/edición/baja en la planilla y fotos en Google Drive |
+| Excel | `exceljs` (solo dentro de `/admin`) | Importar y exportar `.xlsx` |
 
-> **No hay backend ni base de datos tradicional.** Con ~20–100 unidades, Sheets alcanza. Si en el futuro se necesita panel de admin, login o gran volumen, se puede migrar a Neon (Postgres) y una Cloudflare Pages Function.
+> **No hay servidor propio ni base de datos paga.** La planilla es la base de datos y un Apps Script gratuito, pegado en la misma planilla, hace de API para el panel. Las fotos se guardan en una carpeta de Google Drive del cliente.
 
 ## Arquitectura
 
 ```
-Cliente edita Google Sheets
-        │  (CSV publicado en la web)
-        ▼
-React + Vite + PWA  ──push──▶  GitHub  ──deploy automático──▶  Cloudflare Pages
-        │
-        ▼
-Botón "Consultar" → https://wa.me/NUMERO?text=MENSAJE
+ Panel /admin ──POST (contraseña)──▶ Apps Script ──▶ Google Sheets ◀── edición manual
+      │  Importar / Descargar .xlsx          │            │
+      ▼                                      ▼            │
+   Excel del cliente               Fotos en Google Drive  │
+                                                          ▼
+ Catálogo público  ◀──GET (al instante, o CSV como respaldo)──┘
+      │
+      ▼
+ Botón "Consultar por WhatsApp" → https://wa.me/NUMERO?text=datos de la unidad + link
 ```
 
 ## Estructura de la hoja de Google Sheets
@@ -44,9 +54,13 @@ Una sola pestaña, una fila por vehículo, con estas columnas (los nombres deben
 | `precio` | `11500000` | **Solo número**, sin `$` ni puntos |
 | `moneda` | `ARS` / `USD` | |
 | `estado` | `ALISTADO` | |
-| `foto_url` | `https://...` | Foto principal |
-| `descripcion` | `Único dueño, GNC` | Texto libre |
+| `caracteristicas` | `GNC; Aire acondicionado; Único dueño` | Separadas por `;`. Se ven como etiquetas |
+| `foto_url` | `https://... \| https://...` | Una o varias, separadas por `\|`. La primera es la principal |
+| `descripcion` | `Muy cuidado, service al día` | Texto libre |
 | `visible` | `SI` / `NO` | `NO` oculta la unidad (vendida) sin borrarla |
+| `actualizado` | `2026-11-27T05:00:00Z` | La completa el panel solo |
+
+Las columnas que falten las agrega el Apps Script solo. El orden no importa. Al importar un Excel también se aceptan títulos en castellano (`Año`, `Kilometraje`, `Fotos`, `Características`…) y filas de sección `AUTOS` / `MOTOS` para indicar el tipo.
 
 **Reglas para no romper la web:**
 - Sin filas vacías entre datos.
@@ -62,7 +76,22 @@ Una sola pestaña, una fila por vehículo, con estas columnas (los nombres deben
 
 > Si la hoja deja de ser accesible públicamente, el catálogo usa la última copia guardada en el dispositivo y muestra un aviso con el botón de reintentar.
 
-### 2. Desarrollo
+### 2. Conectar el panel de administración (una sola vez)
+1. Abrir la planilla → *Extensiones → Apps Script*.
+2. Borrar lo que haya en `Código.gs` y pegar el contenido de [`apps-script/Code.gs`](apps-script/Code.gs). Guardar.
+3. *Configuración del proyecto* (engranaje) → *Propiedades del script* → agregar `ADMIN_PASSWORD` con la contraseña del panel.
+   Opcionales: `SHEET_NAME` (si el catálogo no está en la primera pestaña) y `PHOTOS_FOLDER_ID` (si se quiere usar una carpeta de Drive existente).
+4. En el editor, elegir la función `configurar` y tocar *Ejecutar*. Google pide permisos (planilla y Drive): aceptarlos con la cuenta del cliente. Esto crea las columnas faltantes y la carpeta "Gordito Motors - Fotos".
+5. *Implementar → Nueva implementación → Tipo: Aplicación web*.
+   - Ejecutar como: **Yo** (la cuenta del cliente).
+   - Quién tiene acceso: **Cualquier usuario**.
+6. Copiar la URL que termina en `/exec` y cargarla como `VITE_API_URL` (en `.env` y en Cloudflare).
+
+> Si más adelante se cambia `Code.gs`, hay que ir a *Implementar → Administrar implementaciones → Editar → Nueva versión* para que se aplique sin cambiar la URL.
+
+**Seguridad:** todas las acciones de escritura piden la contraseña, que se valida en Google (no está en el código de la web). Después de 8 intentos fallidos el panel se bloquea 10 minutos. La lectura pública solo devuelve las unidades visibles.
+
+### 3. Desarrollo
 ```bash
 npm create vite@latest catalogo -- --template react
 cd catalogo
@@ -71,34 +100,18 @@ npm install -D vite-plugin-pwa
 npm run dev
 ```
 
-Crear `.env` (no subir a Git si la URL fuese privada; en este caso es pública):
+Crear `.env`:
 ```
-VITE_SHEET_CSV_URL=https://docs.google.com/spreadsheets/d/e/XXXX/pub?output=csv
-VITE_WHATSAPP_NUMBER=5493810000000
+VITE_API_URL=https://script.google.com/macros/s/XXXX/exec
+VITE_SHEET_CSV_URL=https://docs.google.com/spreadsheets/d/XXXX/edit?gid=0
+VITE_WHATSAPP_NUMBER=5493510000000
 ```
+`VITE_API_URL` hace que los cambios se vean al instante; `VITE_SHEET_CSV_URL` queda como respaldo si el Apps Script no responde. Con una sola de las dos alcanza para el catálogo, pero el panel necesita `VITE_API_URL`.
 > El número va con código de país y área, sin `+` ni espacios.
 
-Lectura de datos:
-```js
-import Papa from "papaparse";
+El panel se abre en `http://localhost:5173/admin`.
 
-export async function cargarCatalogo() {
-  const res = await fetch(import.meta.env.VITE_SHEET_CSV_URL);
-  const csv = await res.text();
-  const { data } = Papa.parse(csv, { header: true, skipEmptyLines: true });
-  return data.filter((v) => v.visible?.trim().toUpperCase() === "SI");
-}
-```
-
-Botón de WhatsApp:
-```js
-const linkWhatsApp = (v) =>
-  `https://wa.me/${import.meta.env.VITE_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hola! Me interesa el ${v.marca} ${v.modelo} ${v.anio}. ¿Sigue disponible? ¿A qué precio está?`
-  )}`;
-```
-
-### 3. Despliegue
+### 4. Despliegue
 1. Crear el repo en GitHub y subir el código:
    ```bash
    git init && git add . && git commit -m "primer commit"
@@ -110,18 +123,25 @@ const linkWhatsApp = (v) =>
    - Framework: **Vite**
    - Build command: `npm run build`
    - Output directory: `dist`
-4. Cargar las variables `VITE_SHEET_CSV_URL` y `VITE_WHATSAPP_NUMBER` en *Settings → Environment variables*.
+4. Cargar las variables `VITE_API_URL`, `VITE_SHEET_CSV_URL` y `VITE_WHATSAPP_NUMBER` en *Settings → Environment variables*.
 5. Cada `git push` a `main` redespliega automáticamente.
 
-### 4. Uso diario (el cliente)
+### 5. Uso diario (el cliente)
+Entrar a `https://SU-DOMINIO/admin` con la contraseña.
+
 | Acción | Cómo |
 |---|---|
-| Agregar unidad | Nueva fila en Sheets |
-| Cambiar precio | Editar la celda |
-| Marcar vendida | `visible` = `NO` |
-| Nuevo catálogo del mes | Reemplazar los datos en la misma hoja |
+| Agregar unidad | *Nueva unidad* → completar datos, subir fotos, agregar características → *Publicar* |
+| Cambiar precio o datos | Lápiz ✏️ en la unidad |
+| Marcar vendida | Ojito 👁 (la oculta sin borrarla) |
+| Borrar | Tacho 🗑 (también borra sus fotos de Drive) |
+| Actualizar todo desde su Excel | *Importar Excel* → revisar el resumen (nuevas / con cambios / se borran) → *Aplicar cambios* |
+| Llevarse el catálogo a Excel | *Descargar Excel* |
+| Editar a mano | Directamente en la planilla de Google Sheets |
 
-Los cambios se ven en la web en pocos minutos (Google cachea el CSV). **No hace falta tocar código ni hacer deploy.**
+**Sincronización con Excel.** La fuente única es la planilla de Google Sheets: el panel, la planilla y la web siempre muestran lo mismo. Para trabajar con Excel, el circuito es *Descargar Excel → editar en la compu → Importar Excel*. Al importar, la web queda igual que el archivo: si borró una fila, la unidad se borra; si agregó una, se publica. Si el Excel no tiene columna de fotos o características, se conservan las que ya estaban cargadas (se reconocen por código o por marca + modelo + año). Si prefiere no usar archivos, puede abrir la planilla de Google directamente, que funciona como un Excel online y se refleja solo.
+
+**WhatsApp.** El botón *Consultar por WhatsApp* del detalle abre un chat con el vendedor con este mensaje ya escrito: marca, modelo, año, km, color, precio publicado, código de la unidad y el link directo (`/?unidad=ID`) que abre esa misma unidad.
 
 ## PWA y offline
 
@@ -133,6 +153,8 @@ Los cambios se ven en la web en pocos minutos (Google cachea el CSV). **No hace 
 
 - [x] Filtros por tipo, marca y búsqueda
 - [x] Botón de WhatsApp general (consulta sin unidad específica)
-- [ ] Galería con varias fotos por unidad
-- [ ] Compartir una unidad con link directo
-- [ ] Migrar a Neon + panel de admin si el volumen crece
+- [x] Galería con varias fotos por unidad
+- [x] Link directo a una unidad (`/?unidad=ID`)
+- [x] Panel de admin con alta, edición, baja y fotos
+- [x] Importar / exportar Excel
+- [ ] Migrar a Neon (Postgres) si el volumen crece mucho

@@ -28,6 +28,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,webp,woff2}'],
+        // El panel de admin y el lector de Excel no se guardan offline: solo los usa el dueño.
+        globIgnores: ['**/Admin-*', '**/exceljs*'],
+        navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/docs\.google\.com\/spreadsheets\/.*/i,
@@ -36,6 +39,15 @@ export default defineConfig({
               cacheName: 'catalogo-google-sheets',
               networkTimeoutSeconds: 8,
               expiration: { maxEntries: 4, maxAgeSeconds: 60 * 60 * 24 },
+            },
+          },
+          {
+            urlPattern: /^https:\/\/lh3\.googleusercontent\.com\/.*/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'fotos-drive',
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 30 },
             },
           },
           {
@@ -50,4 +62,8 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    // exceljs solo se descarga dentro del panel de admin.
+    chunkSizeWarningLimit: 1000,
+  },
 })

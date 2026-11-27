@@ -27,6 +27,10 @@ export function App() {
   const [orden, setOrden] = useState('recientes')
   const [busqueda, setBusqueda] = useState('')
   const [vehiculoAbierto, setVehiculoAbierto] = useState(null)
+  // Link directo: /?unidad=ID abre el detalle de esa unidad al entrar.
+  const [idEnlace, setIdEnlace] = useState(() =>
+    new URLSearchParams(window.location.search).get('unidad'),
+  )
 
   const filtrados = useMemo(() => {
     let lista = [...todos]
@@ -89,19 +93,26 @@ export function App() {
     setOrden('recientes')
   }, [])
 
+  const unidadAbierta =
+    vehiculoAbierto ?? (idEnlace ? todos.find((v) => v.id === idEnlace) ?? null : null)
+
   const abrirUnidad = useCallback((vehiculo) => setVehiculoAbierto(vehiculo), [])
-  const cerrarUnidad = useCallback(() => setVehiculoAbierto(null), [])
+  const cerrarUnidad = useCallback(() => {
+    setVehiculoAbierto(null)
+    setIdEnlace(null)
+    if (window.location.search) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.hash)
+    }
+  }, [])
 
   const cambiarVehiculo = useCallback(
     (direccion) => {
-      setVehiculoAbierto((actual) => {
-        if (!actual) return actual
-        const indice = filtrados.findIndex((v) => v.id === actual.id)
-        const siguiente = direccion === 'next' ? indice + 1 : indice - 1
-        return filtrados[siguiente] ?? actual
-      })
+      if (!unidadAbierta) return
+      const indice = filtrados.findIndex((v) => v.id === unidadAbierta.id)
+      const siguiente = direccion === 'next' ? indice + 1 : indice - 1
+      setVehiculoAbierto(filtrados[siguiente] ?? unidadAbierta)
     },
-    [filtrados],
+    [filtrados, unidadAbierta],
   )
 
   const irATipo = useCallback((nuevoTipo) => {
@@ -150,9 +161,9 @@ export function App() {
 
       <Contacto />
 
-      {vehiculoAbierto && (
+      {unidadAbierta && (
         <VehicleDetail
-          vehiculo={vehiculoAbierto}
+          vehiculo={unidadAbierta}
           vehiculos={filtrados}
           onCerrar={cerrarUnidad}
           onCambiarVehiculo={cambiarVehiculo}
