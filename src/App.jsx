@@ -132,6 +132,7 @@ export function App() {
 
       <Hero
         onVerCatalogo={() => {
+          irATipo('todos')
           document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' })
         }}
       />

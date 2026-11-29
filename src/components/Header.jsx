@@ -7,7 +7,8 @@ import { InstagramIcon, WhatsAppIcon } from './icons'
 import './Header.css'
 
 const ENLACES = [
-  { texto: 'Catálogo', destino: '#catalogo' },
+  // tipo 'todos' limpia los filtros para mostrar todas las unidades.
+  { texto: 'Catálogo', tipo: 'todos' },
   { texto: 'Autos', tipo: 'auto' },
   { texto: 'Motos', tipo: 'moto' },
   { texto: 'Contacto', destino: '#contacto' },
