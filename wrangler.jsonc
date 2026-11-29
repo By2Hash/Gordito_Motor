@@ -1,0 +1,10 @@
+// Configuración para publicar en Cloudflare Workers (estático).
+// "single-page-application" hace que /admin y /?unidad=ID abran la app en vez de dar 404.
+{
+  "name": "gordito-motor",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
